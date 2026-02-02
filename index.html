@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Investment Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .slider-container {
+            margin-top: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .current-value {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .result-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .result-detail {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>🪙 Bitcoin Investment Calculator</h1>
+        <p class="subtitle">Calculate how much BTC to buy to reach your target average cost</p>
+
+        <div class="section">
+            <div class="section-title">Current Holdings</div>
+            <div class="input-group">
+                <label>Current Average Cost ($)</label>
+                <input type="number" id="avgCost" value="95130" min="0" step="0.01">
+            </div>
+            <div class="input-group">
+                <label>Current BTC Amount</label>
+                <input type="number" id="btcAmount" value="0.3" min="0" step="0.001">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Market Price</div>
+            <div class="input-group">
+                <label>Current Bitcoin Price ($)</label>
+                <input type="number" id="currentPrice" value="95000" min="0" step="100">
+                <div class="slider-container">
+                    <input type="range" id="priceSlider" min="50000" max="150000" value="95000" step="100">
+                </div>
+                <div class="current-value">$<span id="priceDisplay">95,000</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Target</div>
+            <div class="input-group">
+                <label>Target Average Cost ($)</label>
+                <input type="number" id="targetCost" value="90000" min="0" step="100">
+            </div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-title">Additional Investment Needed</div>
+            <div class="result-value">$<span id="investmentNeeded">0</span></div>
+            <div class="result-detail">Buy <strong><span id="btcToBuy">0</span> BTC</strong> at $<span id="buyPrice">0</span></div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">New Total BTC</div>
+                    <div class="info-value"><span id="newTotal">0</span></div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Invested</div>
+                    <div class="info-value">$<span id="totalInvested">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="messageBox"></div>
+    </div>
+
+    <script>
+        function formatNumber(num) {
+            return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatBTC(num) {
+            return num.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 8 });
+        }
+
+        function calculate() {
+            const avgCost = parseFloat(document.getElementById('avgCost').value) || 0;
+            const btcAmount = parseFloat(document.getElementById('btcAmount').value) || 0;
+            const currentPrice = parseFloat(document.getElementById('currentPrice').value) || 0;
+            const targetCost = parseFloat(document.getElementById('targetCost').value) || 0;
+
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = '';
+
+            // Current investment
+            const currentInvestment = avgCost * btcAmount;
+
+            // Check if target is achievable
+            if (targetCost < avgCost && currentPrice >= avgCost) {
+                messageBox.innerHTML = '<div class="warning">⚠️ Cannot lower average cost by buying at a price higher than or equal to current average cost!</div>';
+                clearResults();
+                return;
+            }
+
+            if (targetCost > avgCost && currentPrice <= avgCost) {
+                messageBox.innerHTML = '<div class="warning">⚠️ Cannot raise average cost by buying at a price lower than or equal to current average cost!</div>';
+                clearResults();
+                return;
+            }
+
+            // Calculate additional BTC needed
+            // Formula: (current_investment + X * current_price) / (btc_amount + X) = target_cost
+            // Solving for X: X = (current_investment - target_cost * btc_amount) / (target_cost - current_price)
+            
+            const numerator = currentInvestment - (targetCost * btcAmount);
+            const denominator = targetCost - currentPrice;
+
+            if (Math.abs(denominator) < 0.01) {
+                messageBox.innerHTML = '<div class="warning">⚠️ Current price is too close to target cost!</div>';
+                clearResults();
+                return;
+            }
+
+            const btcToBuy = numerator / denominator;
+
+            if (btcToBuy < 0) {
+                messageBox.innerHTML = '<div class="warning">⚠️ Target cannot be achieved with current parameters. Try adjusting the target cost or current price.</div>';
+                clearResults();
+                return;
+            }
+
+            const investmentNeeded = btcToBuy * currentPrice;
+            const newTotal = btcAmount + btcToBuy;
+            const totalInvested = currentInvestment + investmentNeeded;
+
+            // Verify calculation
+            const verifyAvg = totalInvested / newTotal;
+            
+            document.getElementById('investmentNeeded').textContent = formatNumber(investmentNeeded);
+            document.getElementById('btcToBuy').textContent = formatBTC(btcToBuy);
+            document.getElementById('buyPrice').textContent = formatNumber(currentPrice);
+            document.getElementById('newTotal').textContent = formatBTC(newTotal);
+            document.getElementById('totalInvested').textContent = formatNumber(totalInvested);
+
+            if (Math.abs(verifyAvg - targetCost) < 0.01) {
+                messageBox.innerHTML = '<div class="success">✓ Calculation verified! Your new average cost will be $' + formatNumber(targetCost) + '</div>';
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('investmentNeeded').textContent = '0.00';
+            document.getElementById('btcToBuy').textContent = '0.0000';
+            document.getElementById('buyPrice').textContent = '0.00';
+            document.getElementById('newTotal').textContent = '0.0000';
+            document.getElementById('totalInvested').textContent = '0.00';
+        }
+
+        // Event listeners
+        document.getElementById('avgCost').addEventListener('input', calculate);
+        document.getElementById('btcAmount').addEventListener('input', calculate);
+        document.getElementById('currentPrice').addEventListener('input', function() {
+            document.getElementById('priceSlider').value = this.value;
+            document.getElementById('priceDisplay').textContent = formatNumber(parseFloat(this.value));
+            calculate();
+        });
+        document.getElementById('targetCost').addEventListener('input', calculate);
+
+        document.getElementById('priceSlider').addEventListener('input', function() {
+            const price = parseFloat(this.value);
+            document.getElementById('currentPrice').value = price;
+            document.getElementById('priceDisplay').textContent = formatNumber(price);
+            calculate();
+        });
+
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
