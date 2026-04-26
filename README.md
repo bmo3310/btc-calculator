@@ -32,7 +32,7 @@ A simple web-based calculator to determine how much Bitcoin you need to buy at a
 
 \## Live Demo
 
-\[View Live Calculator](https://your-username.github.io/btc-calculator/)
+\[View Live Calculator](https://bmo3310.github.io/btc-calculator/)
 
 
 
